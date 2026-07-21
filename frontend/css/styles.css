@@ -41,30 +41,32 @@ body::before {
   position: fixed;
   top: 0;
   left: 0;
-  width: 200%;
-  height: 200%;
-  background: conic-gradient(
-    from 0deg,
-    #2874b8,
-    #2c4f73,
-    #1a3a52,
-    #2874b8,
-    #2c4f73,
-    #2874b8
-  );
-  animation: rotate-bg 30s linear infinite;
-  filter: blur(60px);
-  opacity: 0.08;
+  width: 400%;
+  height: 400%;
+  background: linear-gradient(-45deg, #f0f5fa, #2874b8, #2c4f73, #1a3a52, #2874b8, #f0f5fa);
+  background-size: 300% 300%;
+  animation: gradientShift 15s ease infinite;
+  filter: blur(50px);
+  opacity: 0.12;
   pointer-events: none;
   z-index: -1;
 }
 
-@keyframes rotate-bg {
+@keyframes gradientShift {
   0% {
-    transform: translate(-25%, -25%) rotate(0deg);
+    background-position: 0% 50%;
+  }
+  25% {
+    background-position: 50% 0%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  75% {
+    background-position: 50% 100%;
   }
   100% {
-    transform: translate(-25%, -25%) rotate(360deg);
+    background-position: 0% 50%;
   }
 }
 

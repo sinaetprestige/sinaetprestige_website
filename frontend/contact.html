@@ -74,9 +74,12 @@
     </header>
 
     <main id="main-content">
-        <section class="page-header">
-            <h1>Contactez-nous</h1>
-            <p>Une question, un projet ou un besoin spécifique ? Notre équipe vous répond rapidement.</p>
+        <!-- HERO -->
+        <section class="hero" style="position: relative; z-index: 2; text-align: center; display: flex; align-items: center; justify-content: center; min-height: 400px; padding: 4rem 2rem;">
+            <div style="width: 100%; max-width: 900px;">
+                <h1>Contactez-nous</h1>
+                <p class="hero-subtext">Une question, un projet ou un besoin spécifique ? Notre équipe vous répond rapidement.</p>
+            </div>
         </section>
 
         <div class="contact-container">
@@ -89,8 +92,8 @@
                         <legend style="display: none;">Formulaire de contact</legend>
 
                         <div class="form-group">
-                            <label for="profil">Vous êtes <span style="color: #d32f2f;">*</span></label>
-                            <select id="profil" name="profil" required aria-required="true">
+                            <label for="je_suis">Vous êtes <span style="color: #d32f2f;">*</span></label>
+                            <select id="je_suis" name="je_suis" required aria-required="true">
                                 <option value="">-- Sélectionner votre profil --</option>
                                 <option value="particulier">Particulier / Candidat</option>
                                 <option value="entreprise">Responsable RH / Entreprise</option>
@@ -121,8 +124,8 @@
                         </div>
 
                         <div class="form-group">
-                            <label for="type">Type de demande <span style="color: #d32f2f;">*</span></label>
-                            <select id="type" name="type" required aria-required="true">
+                            <label for="mon_besoin">Mon besoin <span style="color: #d32f2f;">*</span></label>
+                            <select id="mon_besoin" name="mon_besoin" required aria-required="true">
                                 <option value="">-- Sélectionner --</option>
                                 <option value="formation">Formation continue</option>
                                 <option value="recrutement">Recrutement / Sourcing</option>
@@ -130,6 +133,22 @@
                                 <option value="masterclass">Webinaire / Masterclass</option>
                                 <option value="partenariat">Partenariat</option>
                                 <option value="autre">Autre</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="thematique">Thématique / Domaine <span style="color: #d32f2f;">*</span></label>
+                            <select id="thematique" name="thematique" required aria-required="true">
+                                <option value="">-- Sélectionner une thématique --</option>
+                                <option value="gestion-rh">Gestion RH et talent management</option>
+                                <option value="ia-digital">IA, Digital et transformation</option>
+                                <option value="leadership">Leadership et management</option>
+                                <option value="vente-commercial">Vente et compétences commerciales</option>
+                                <option value="soft-skills">Soft skills et communication</option>
+                                <option value="recrutement">Sourcing et recrutement</option>
+                                <option value="formation-formateurs">Formation de formateurs</option>
+                                <option value="alternance-stage">Alternance et stages</option>
+                                <option value="autre">Autre domaine</option>
                             </select>
                         </div>
 
@@ -188,6 +207,7 @@
                 <div class="info-box">
                     <h3>Contactez-nous directement</h3>
                     <p><strong>Email :</strong> <a href="mailto:contact@sinaetprestige.fr" style="color: #2c4f73; text-decoration: none;">contact@sinaetprestige.fr</a></p>
+                    <p><strong>Téléphone :</strong> <span style="color: #2c4f73;">Sur demande via le formulaire</span></p>
                     <p><strong>Délai de réponse :</strong> 24 À 48 heures ouvrées</p>
                     <p style="margin-top: 1rem; font-size: 0.9rem; color: #666;">Merci pour votre demande. L'équipe Sina & Prestige reviendra vers vous sous 24 À 48 heures ouvrées pour échanger sur votre besoin et vous proposer un accompagnement adapté.</p>
                 </div>
@@ -201,7 +221,7 @@
                     <h4>Organisme de formation certifié</h4>
                     <p><strong>Email :</strong> contact@sinaetprestige.fr</p>
                     <p><strong>Numéro de déclaration :</strong> 11 75 73 30 575</p>
-                    <p><strong>SIREN :</strong> À communiquer</p>
+                    <p><strong>SIREN :</strong> 754 890 471</p>
                     <p><strong>Localisation :</strong> Île-de-France</p>
                 </div>
 
@@ -328,10 +348,11 @@
             const formData = {
                 name: document.getElementById('name').value,
                 email: document.getElementById('email').value,
-                profil: document.getElementById('profil').value,
+                je_suis: document.getElementById('je_suis').value,
                 telephone: document.getElementById('telephone').value,
                 entreprise: document.getElementById('entreprise').value,
-                type: document.getElementById('type').value,
+                mon_besoin: document.getElementById('mon_besoin').value,
+                thematique: document.getElementById('thematique').value,
                 format: document.getElementById('format').value,
                 budget: document.getElementById('budget').value,
                 delai: document.getElementById('delai').value,
@@ -359,8 +380,8 @@
                         gtag('event', 'generate_lead', {
                             'value': 1,
                             'currency': 'EUR',
-                            'form_type': document.getElementById('type').value,
-                            'profile_type': document.getElementById('profil').value
+                            'form_type': document.getElementById('mon_besoin').value,
+                            'profile_type': document.getElementById('je_suis').value
                         });
                     }
 
