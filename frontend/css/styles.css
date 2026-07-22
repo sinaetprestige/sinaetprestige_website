@@ -1075,6 +1075,65 @@ footer {
   opacity: 0.8;
 }
 
+.qualiopi-box {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.qualiopi-box:hover {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.qualiopi-box img {
+  height: 50px;
+  width: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.qualiopi-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.qualiopi-content h5 {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.qualiopi-content p {
+  margin: 0;
+  font-size: 0.8rem;
+  opacity: 0.85;
+  color: #ffffff;
+}
+
+.qualiopi-link {
+  color: #7bc5e6;
+  text-decoration: none;
+  font-size: 0.75rem;
+  font-weight: 500;
+  transition: color 0.3s ease;
+  display: inline-block;
+  margin-top: 0.2rem;
+}
+
+.qualiopi-link:hover {
+  color: #9dd9f0;
+  text-decoration: underline;
+}
+
 /* ======================================== */
 /* ANIMATIONS */
 /* ======================================== */

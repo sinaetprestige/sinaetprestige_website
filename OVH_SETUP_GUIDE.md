@@ -122,21 +122,45 @@ cd /opt/sina-prestige
 # Clone repository
 git clone https://github.com/YOUR_USERNAME/sina-prestige.git .
 
-# Create .env file
-cp .env.example .env
-# Edit with your actual values
+# Create .env file with SMTP credentials
+cat > .env << 'EOF'
+ADMIN_EMAIL=contact@sinaetprestige.fr
+SMTP_SERVER=smtp.gmail.com
+SMTP_PORT=587
+SMTP_USER=your-email@gmail.com
+SMTP_PASSWORD=your-app-password
+FLASK_ENV=production
+DATABASE_URL=sqlite:////data/submissions.db
+TZ=Europe/Paris
+EOF
+
+# Edit if needed
 nano .env
 ```
 
-### Step 3: Initial Deployment
+**⚠️ Important:** The `.env` file stays on the OVH server and is NOT in GitHub. GitHub Actions only deploys code via SSH.
+
+### Step 3: Secure the .env File
 
 ```bash
 cd /opt/sina-prestige
 
-# Login to Docker (if using private registry)
-docker login -u YOUR_DOCKER_USERNAME
+# Make .env readable only by owner
+chmod 600 .env
 
-# Start containers
+# Add .env to .gitignore (never commit credentials)
+echo ".env" >> .gitignore
+git add .gitignore
+git commit -m "Add .env to gitignore"
+git push origin main
+```
+
+### Step 4: Initial Deployment
+
+```bash
+cd /opt/sina-prestige
+
+# Start containers (reads from .env automatically)
 docker compose -f docker/docker-compose.yml up -d
 
 # Check logs
